@@ -5,8 +5,36 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GaokaoCountdown"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="GaokaoCountdown"  Width="410" SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Red"
+        Topmost="True"
+        Visibility="Visible">
     <Grid>
-
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" MouseLeftButtonDown="Border_MouseLeftButtonDown" Height="20" Width="410" VerticalAlignment="Top">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <!-- 常态背景：保持纯红 -->
+                    <Setter Property="Background" Value="Red"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <!-- Hover背景：稍微提亮的红色，提示用户鼠标悬浮 -->
+                            <Setter Property="Background" Value="#FF5252"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Rectangle Width="205" Height="4" Fill="#CCFFFFFF" RadiusX="2" RadiusY="2"/>
+        </Border>
+        <Border Grid.Row="1" Padding="10">
+            <StackPanel>
+                <TextBlock x:Name="GaokaoCountdownTextBlock" Text="距离高考还有：天" FontSize="40" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>
