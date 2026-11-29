@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using System.Windows.Interop;
 
 namespace GaokaoCountdown
 {
@@ -18,7 +19,7 @@ namespace GaokaoCountdown
     public partial class MainWindow : Window
     {
         private DispatcherTimer _timer;
-        private DateTime _endTime = new DateTime(DateTime.Now.Year,6,7); // 高考
+        private DateTime _endTime = new DateTime(DateTime.Now.Year, 6, 7); // 高考
         public string GetAppFolder()
         {
             string BasePath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
@@ -35,7 +36,7 @@ namespace GaokaoCountdown
 
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromSeconds(1);
-            _timer.Tick += UpdateGaokaoCountDownText;
+            _timer.Tick += GobalTickHandler;
             _timer.Start();
             Debug.WriteLine("timer started successfully");
 
@@ -74,16 +75,15 @@ namespace GaokaoCountdown
             }
             this.Left = Left;
             this.Top = Top;
-
-           
+  
         }
         private DateTime _LastFullScreenDetectedTime;
-        private void UpdateGaokaoCountDownText(object? sender, EventArgs e)
+        private void GobalTickHandler(object? sender, EventArgs e)
         {
-            var remaing =  DateTime.Now - _endTime;
+            var remaing = DateTime.Now - _endTime;
             GaokaoCountdownTextBlock.Text = $"距离高考还有：{remaing.Days}天";
             Debug.WriteLine("tick");
-            if(ScreenDetector.IsFullscreen())
+            if (ScreenDetector.IsFullscreen())
             {
                 this.Topmost = false;
                 this.Visibility = Visibility.Hidden;
@@ -92,12 +92,22 @@ namespace GaokaoCountdown
             }
             else
             {
-                if(DateTime.Now - _LastFullScreenDetectedTime > TimeSpan.FromSeconds(3) && this.Visibility == Visibility.Hidden)
+                if (DateTime.Now - _LastFullScreenDetectedTime > TimeSpan.FromSeconds(3) && this.Visibility == Visibility.Hidden)
                 {
                     this.Topmost = true;
                     this.Visibility = Visibility.Visible;
                     Debug.WriteLine($"FullScreen mode closed and for 3 seconds;Show window");
                 }
+            }
+            IntPtr hwnd = new WindowInteropHelper(this).Handle;
+            if (ScreenDetector.HasWindowBehind(hwnd) && this.Opacity == 1) {
+                this.Opacity = 0.7;
+                Debug.WriteLine("Window behind detected.Adjust Opacity -> 0.3");
+            }
+            if (!ScreenDetector.HasWindowBehind(hwnd) && this.Opacity != 1)
+            {
+                this.Opacity = 1;
+                Debug.WriteLine("Window behind not detected.Normolize Opacity.");
             }
         }
 

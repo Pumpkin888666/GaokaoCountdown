@@ -10,7 +10,8 @@
         ResizeMode="NoResize"
         Background="Red"
         Topmost="True"
-        Visibility="Visible">
+        Visibility="Visible"
+        AllowsTransparency="True">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
