@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using System.Windows.Interop;
+using System.Windows.Media;
 
 namespace GaokaoCountdown
 {
@@ -33,6 +34,7 @@ namespace GaokaoCountdown
         public MainWindow()
         {
             InitializeComponent();
+            UpdateCountDownText();
 
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromSeconds(1);
@@ -75,14 +77,12 @@ namespace GaokaoCountdown
             }
             this.Left = Left;
             this.Top = Top;
-  
+
         }
         private DateTime _LastFullScreenDetectedTime;
         private void GobalTickHandler(object? sender, EventArgs e)
         {
-            var remaing = DateTime.Now - _endTime;
-            GaokaoCountdownTextBlock.Text = $"距离高考还有：{remaing.Days}天";
-            Debug.WriteLine("tick");
+            UpdateCountDownText();
             if (ScreenDetector.IsFullscreen())
             {
                 this.Topmost = false;
@@ -100,15 +100,21 @@ namespace GaokaoCountdown
                 }
             }
             IntPtr hwnd = new WindowInteropHelper(this).Handle;
-            if (ScreenDetector.HasWindowBehind(hwnd) && this.Opacity == 1) {
-                this.Opacity = 0.7;
-                Debug.WriteLine("Window behind detected.Adjust Opacity -> 0.3");
+            if (ScreenDetector.HasWindowBehind(hwnd) && this.Opacity == 1)
+            {
+                this.Opacity = 0.6;
+                Debug.WriteLine($"Window behind detected.Adjust Opacity -> {this.Opacity}");
             }
             if (!ScreenDetector.HasWindowBehind(hwnd) && this.Opacity != 1)
             {
                 this.Opacity = 1;
                 Debug.WriteLine("Window behind not detected.Normolize Opacity.");
             }
+        }
+        private void UpdateCountDownText()
+        {
+            var remaing = DateTime.Now - _endTime;
+            GaokaoCountdownTextBlock.Text = $"距离高考还有：{remaing.Days}天";
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -131,6 +137,11 @@ namespace GaokaoCountdown
             {
                 Debug.WriteLine($"Write config file failed!{ex}");
             }
+        }
+        private void CloseApplication(object sender, RoutedEventArgs e)
+        {
+            _timer?.Stop();
+            this.Close();
         }
     }
 }

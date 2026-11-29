@@ -9,6 +9,9 @@ namespace GaokaoCountdown
     /// </summary>
     public partial class App : Application
     {
+#if DEBUG
+
+#endif
     }
 
 }
