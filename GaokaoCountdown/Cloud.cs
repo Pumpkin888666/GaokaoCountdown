@@ -21,14 +21,21 @@ namespace GaokaoCountdown
             public required string su_cai { get; init; }
             public required string update { get; init; }
             public required string author { get; init; }
-            public required string author_url { get; init; }
         }
         public async static Task<ZWSC_REC?> GetZWSCFromCloud()
         {
             Debug.WriteLine("Start getting zwsc from remote service.");
-            var data = await CloudClient.GetFromJsonAsync<ZWSC_REC>("zwsc.php");
-            Debug.WriteLine($"got zwsc. -> {data}");
-            return data;
+            try
+            {
+                var data = await CloudClient.GetFromJsonAsync<ZWSC_REC>("zwsc.php");
+                Debug.WriteLine($"got zwsc. -> {data}");
+                return data;
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine($"got zwsc failed. -> {ex}");
+                return null;
+            }
         }
     }
 }
