@@ -125,7 +125,7 @@
         <Border Grid.Row="1" Padding="10" Background="Red">
             <StackPanel>
                 <TextBlock x:Name="GaokaoCountdownTextBlock" Text="距离高考还有天" FontSize="40" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
-                <TextBlock Text="2026年11月30日 周一 21:46" FontSize="20" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
+                <TextBlock x:Name="DateTextBlock" Text="2026年11月30日 周一 21:46" FontSize="20" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
             </StackPanel>
         </Border>
         <Border Grid.Row="2" Padding="10" Background="White" Visibility="Visible">

@@ -22,7 +22,7 @@ namespace GaokaoCountdown
             UpdateCountDownText();
 
             _timer = new DispatcherTimer();
-            _timer.Interval = TimeSpan.FromSeconds(1);
+            _timer.Interval = TimeSpan.FromSeconds(0.5);
             _timer.Tick += GobalTickHandler;
             _timer.Start();
             Debug.WriteLine("timer started successfully");
@@ -97,6 +97,7 @@ namespace GaokaoCountdown
         {
             var remaing = DateTime.Now - _endTime;
             GaokaoCountdownTextBlock.Text = $"距离高考还有{remaing.Days}天";
+            DateTextBlock.Text = DateTime.Now.ToString("yyyy年MM月dd日 dddd HH:mm:ss");
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
