@@ -9,11 +9,6 @@ using System.Windows.Media;
 
 namespace GaokaoCountdown
 {
-    public class SavedWindowPosition
-    {
-        public double Left { get; set; }
-        public double Top { get; set; }
-    }
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
@@ -21,16 +16,6 @@ namespace GaokaoCountdown
     {
         private DispatcherTimer _timer;
         private DateTime _endTime = new DateTime(DateTime.Now.Year, 6, 7); // 高考
-        public string GetAppFolder()
-        {
-            string BasePath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            string AppFolder = System.IO.Path.Combine(BasePath, "GaokaoCountdown");
-            if (!Directory.Exists(AppFolder))
-            {
-                Directory.CreateDirectory(AppFolder);
-            }
-            return AppFolder;
-        }
         public MainWindow()
         {
             InitializeComponent();
@@ -42,23 +27,11 @@ namespace GaokaoCountdown
             _timer.Start();
             Debug.WriteLine("timer started successfully");
 
-            var AppFolder = GetAppFolder();
-            string ConfigFilePath = System.IO.Path.Combine(AppFolder, "config.json");
             double Left = -1;
             double Top = -1;
-            if (File.Exists(ConfigFilePath))
-            {
-                string FileContent = File.ReadAllText(ConfigFilePath);
-                SavedWindowPosition? saved = JsonSerializer.Deserialize<SavedWindowPosition>(FileContent);
-                if (saved != null)
-                {
-                    Left = saved.Left;
-                    Top = saved.Top;
-                    Debug.WriteLine($"Read config from file:{ConfigFilePath}");
-                    Debug.WriteLine($"- Left: {Left}");
-                    Debug.WriteLine($"- Top: {Top}");
-                }
-            }
+            var AppConf = ConfigManager.GetConfig();
+            Left = AppConf?.Left ?? -1;
+            Top = AppConf?.Top ?? -1;
             if (Left == -1 || Top == -1)
             {
                 var ScreenWidth = SystemParameters.FullPrimaryScreenWidth;
@@ -66,14 +39,7 @@ namespace GaokaoCountdown
                 var padding = 40;
                 Left = ScreenWidth - 400 - padding;
                 Top = padding;
-                using (var writer = System.IO.File.CreateText(ConfigFilePath))
-                {
-                    SavedWindowPosition saved = new SavedWindowPosition() { Left = Left, Top = Top };
-                    writer.Write(JsonSerializer.Serialize(saved));
-                    Debug.WriteLine($"Wrote config from file:{ConfigFilePath}");
-                    Debug.WriteLine($"- Left: {Left}");
-                    Debug.WriteLine($"- Top: {Top}");
-                }
+                ConfigManager.SetConfig(Left:Left,Top: Top);
             }
             this.Left = Left;
             this.Top = Top;
@@ -120,23 +86,7 @@ namespace GaokaoCountdown
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             this.DragMove();
-            try
-            {
-                var AppFolder = GetAppFolder();
-                string ConfigFilePath = System.IO.Path.Combine(AppFolder, "config.json");
-                using (var writer = System.IO.File.CreateText(ConfigFilePath))
-                {
-                    SavedWindowPosition saved = new SavedWindowPosition() { Left = Left, Top = Top };
-                    writer.Write(JsonSerializer.Serialize(saved));
-                    Debug.WriteLine($"Wrote config from file:{ConfigFilePath}");
-                    Debug.WriteLine($"- Left: {Left}");
-                    Debug.WriteLine($"- Top: {Top}");
-                }
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Write config file failed!{ex}");
-            }
+            ConfigManager.SetConfig(Left:this.Left, Top:this.Top);
         }
         private void CloseApplication(object sender, RoutedEventArgs e)
         {

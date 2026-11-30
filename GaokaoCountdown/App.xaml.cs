@@ -1,5 +1,7 @@
 ﻿using System.Configuration;
 using System.Data;
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
 
 namespace GaokaoCountdown
@@ -9,9 +11,33 @@ namespace GaokaoCountdown
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
 #if DEBUG
-
+// 创建快捷方式
+            string BaseStartupPath = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
+            string ExpectedStartupShortcutPlace = Path.Combine(BaseStartupPath, "GaokaoCountdown.lnk");
+            Debug.WriteLine($"ExpectedStartupShortcutPlace:{ExpectedStartupShortcutPlace}");
+            var AppConf = ConfigManager.GetConfig();
+            if (!File.Exists(ExpectedStartupShortcutPlace) || AppConf?.StartupShortcutTarget != Environment.ProcessPath!){
+                if (Environment.ProcessPath != null)
+                {
+                    ShortcutCreator.CreateShortcut(BaseStartupPath, "GaokaoCountdown", Environment.ProcessPath, "高考倒计时入口文件");
+                    Debug.WriteLine($"Created shortcut in startup folder:{ExpectedStartupShortcutPlace}");
+                    ConfigManager.SetConfig(StartupShortcutTarget: Environment.ProcessPath);
+                }
+                else
+                {
+                    Debug.WriteLine($"Failed: Create shortcut in startup folder failed! -> Enviroment.Process returned null");
+                }
+            }
+            else
+            {
+                Debug.WriteLine("Shortcut in startup folder existed.");
+            }
 #endif
+        }
     }
 
 }

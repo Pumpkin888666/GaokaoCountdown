@@ -11,7 +11,8 @@
         Background="Red"
         Topmost="True"
         Visibility="Visible"
-        AllowsTransparency="True">
+        AllowsTransparency="True"
+        ShowInTaskbar="False">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
