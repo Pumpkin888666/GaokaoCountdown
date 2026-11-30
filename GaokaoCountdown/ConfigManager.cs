@@ -15,6 +15,7 @@ namespace GaokaoCountdown
             public double? Left { get; set; }
             public double? Top { get; set; }
             public string? StartupShortcutTarget { get; set; }
+            public bool AutoRunSwitch { get; set; }
         }
         /// <summary>
         /// 获取存放数据文件夹位置。
@@ -86,13 +87,14 @@ namespace GaokaoCountdown
         /// <param name="Left"></param>
         /// <param name="Top"></param>
         /// <param name="StartupShortcutTarget"></param>
-        public static void SetConfig(double? Left = null, double? Top = null, string? StartupShortcutTarget = null)
+        public static void SetConfig(double? Left = null, double? Top = null, string? StartupShortcutTarget = null,bool? AutoRunSwitch = null)
         {
             AppConfig? AppConf = GetConfig();
             if (AppConf == null) AppConf = new AppConfig();
             if (Left != null) AppConf.Left = Left;
             if (Top != null) AppConf.Top = Top;
             if (StartupShortcutTarget != null) AppConf.StartupShortcutTarget = StartupShortcutTarget;
+            if (AutoRunSwitch != null) AppConf.AutoRunSwitch = (bool)AutoRunSwitch;
             if (AppConf != GetConfig())
             {
                 if (WriteConfigFile(AppConf))
