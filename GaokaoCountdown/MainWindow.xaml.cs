@@ -48,6 +48,12 @@ namespace GaokaoCountdown
         }
         private async void UpdateZWSC()
         {
+            var AppConf = ConfigManager.GetConfig();
+            if(AppConf != null && !AppConf.ZWSCSwtich)
+            {
+                if (this.ZWSCBorder.Visibility == Visibility.Visible) this.ZWSCBorder.Visibility = Visibility.Collapsed;
+                return;
+            }
             var zwsc = await Cloud.GetZWSCFromCloud();
             if(zwsc == null)
             {
