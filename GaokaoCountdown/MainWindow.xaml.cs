@@ -57,9 +57,8 @@ namespace GaokaoCountdown
             ZWSCMateTextBlock.Text = $"——{zwsc.author}，{zwsc.update}";
         }
         private DateTime _LastFullScreenDetectedTime;
-        private void GobalTickHandler(object? sender, EventArgs e)
+        private void ScreenDetect()
         {
-            UpdateCountDownText();
             if (ScreenDetector.IsFullscreen())
             {
                 this.Topmost = false;
@@ -87,8 +86,13 @@ namespace GaokaoCountdown
                 this.Opacity = 1;
                 Debug.WriteLine("Window behind not detected.Normolize Opacity.");
             }
+        }
+        private void GobalTickHandler(object? sender, EventArgs e)
+        {
+            UpdateCountDownText();
+            ScreenDetect();
 
-            if(ZWSCTextBlock.Text == "【看到这个文字说明软件出Bug了】" || ZWSCMateTextBlock.Text == "【Mate】")
+            if (ZWSCTextBlock.Text == "【看到这个文字说明软件出Bug了】" || ZWSCMateTextBlock.Text == "【Mate】")
             {
                 UpdateZWSC();
             }

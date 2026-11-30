@@ -128,7 +128,7 @@
                 <TextBlock x:Name="DateTextBlock" Text="2026年11月30日 周一 21:46" FontSize="20" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
             </StackPanel>
         </Border>
-        <Border Grid.Row="2" Padding="10" Background="White" Visibility="Visible">
+        <Border Grid.Row="2" Padding="10" Background="White" Visibility="Collapsed">
             <StackPanel>
                 <TextBlock x:Name="Class_status" Text="正在上数学课，还剩5分钟" FontSize="25" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
                 <TextBlock x:Name="Class_nextclass" Text="下一节课是英语课" FontSize="20" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" />
