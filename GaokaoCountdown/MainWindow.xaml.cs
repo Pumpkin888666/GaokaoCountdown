@@ -19,14 +19,15 @@ namespace GaokaoCountdown
         public MainWindow()
         {
             InitializeComponent();
+            // 立刻更新文字
             UpdateCountDownText();
-
+            // 启动全局Tick
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromSeconds(0.5);
             _timer.Tick += GobalTickHandler;
             _timer.Start();
             Debug.WriteLine("timer started successfully");
-
+            // 位置初始化
             double Left = -1;
             double Top = -1;
             var AppConf = ConfigManager.GetConfig();
@@ -42,7 +43,7 @@ namespace GaokaoCountdown
             }
             this.Left = Left;
             this.Top = Top;
-
+            // 获取作文素材
             UpdateZWSC();
         }
         private async void UpdateZWSC()
@@ -57,6 +58,9 @@ namespace GaokaoCountdown
             ZWSCMateTextBlock.Text = $"——{zwsc.author}，{zwsc.update}";
         }
         private DateTime _LastFullScreenDetectedTime;
+        /// <summary>
+        /// 屏幕检测的函数，检测到全屏就隐藏，检测到遮挡就降低透明度。
+        /// </summary>
         private void ScreenDetect()
         {
             if (ScreenDetector.IsFullscreen())
@@ -87,6 +91,14 @@ namespace GaokaoCountdown
                 Debug.WriteLine("Window behind not detected.Normolize Opacity.");
             }
         }
+        /// <summary>
+        /// 课表功能函数
+        /// </summary>
+        private void UpdateTable()
+        {
+
+        }
+        // 全局tick处理
         private void GobalTickHandler(object? sender, EventArgs e)
         {
             UpdateCountDownText();
@@ -97,13 +109,20 @@ namespace GaokaoCountdown
                 UpdateZWSC();
             }
         }
+        /// <summary>
+        /// 更新倒数日和时间
+        /// </summary>
         private void UpdateCountDownText()
         {
             var remaing = DateTime.Now - _endTime;
             GaokaoCountdownTextBlock.Text = $"距离高考还有{remaing.Days}天";
             DateTextBlock.Text = DateTime.Now.ToString("yyyy年MM月dd日 dddd HH:mm:ss");
         }
-
+        /// <summary>
+        /// 移动窗口处理函数，并自动记录当前位置。
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             this.DragMove();
