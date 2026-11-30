@@ -36,9 +36,8 @@ namespace GaokaoCountdown
             {
                 var ScreenWidth = SystemParameters.FullPrimaryScreenWidth;
                 var ScreenHeight = SystemParameters.FullPrimaryScreenHeight;
-                var padding = 40;
-                Left = ScreenWidth - 400 - padding;
-                Top = padding;
+                Left = ScreenWidth - 410;
+                Top = 0;
                 ConfigManager.SetConfig(Left:Left,Top: Top);
             }
             this.Left = Left;
