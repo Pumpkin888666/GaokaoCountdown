@@ -96,7 +96,7 @@ namespace GaokaoCountdown
         private void UpdateCountDownText()
         {
             var remaing = DateTime.Now - _endTime;
-            GaokaoCountdownTextBlock.Text = $"距离高考还有：{remaing.Days}天";
+            GaokaoCountdownTextBlock.Text = $"距离高考还有{remaing.Days}天";
         }
 
         private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

@@ -18,6 +18,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Border Grid.Row="0" MouseLeftButtonDown="Border_MouseLeftButtonDown" Height="20" Width="410" VerticalAlignment="Top">
             <Border.Style>
@@ -123,21 +124,22 @@
         </Border>
         <Border Grid.Row="1" Padding="10" Background="Red">
             <StackPanel>
-                <TextBlock x:Name="GaokaoCountdownTextBlock" Text="距离高考还有：天" FontSize="40" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
+                <TextBlock x:Name="GaokaoCountdownTextBlock" Text="距离高考还有天" FontSize="40" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
+                <TextBlock Text="2026年11月30日 周一 21:46" FontSize="20" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
             </StackPanel>
         </Border>
-        <Border x:Name="ZWSCBorder" Grid.Row="2" Padding="10" Background="LightPink" Visibility="Visible">
+        <Border Grid.Row="2" Padding="10" Background="White" Visibility="Collapsed">
             <StackPanel>
-                <TextBlock Text="每日作文素材" FontSize="30" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
-                <Separator Background="Green"/>
-                <TextBlock x:Name="ZWSCTextBlock" Text="【看到这个文字说明软件出Bug了】" FontSize="20" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black" TextWrapping="WrapWithOverflow"/>
-                <TextBlock Grid.Column="1" x:Name="ZWSCMateTextBlock" Text="【Mate】" FontSize="15" TextAlignment="Right" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
+                <TextBlock Text="正在上数学课，还剩5分钟" FontSize="25" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
+                <TextBlock Text="下一节课是英语课" FontSize="20" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" />
             </StackPanel>
         </Border>
-        <Border Grid.Row="3" Padding="10" Background="LightBlue" Visibility="Collapsed">
+        <Border x:Name="ZWSCBorder" Grid.Row="3" Padding="10" Background="White" Visibility="Visible">
             <StackPanel>
-                <TextBlock Text="全球新闻热点" FontSize="30" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
-                <Separator Background="Green"/>
+                <TextBlock Text="每日作文素材" FontSize="25" TextAlignment="Left" FontFamily="SimSun" Foreground="DarkRed" FontWeight="Black"/>
+                <Separator Background="#DDDDDD"/>
+                <TextBlock x:Name="ZWSCTextBlock" Text="【看到这个文字说明软件出Bug了】" FontSize="20" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" TextWrapping="WrapWithOverflow"/>
+                <TextBlock Grid.Column="1" x:Name="ZWSCMateTextBlock" Text="【Mate】" FontSize="15" TextAlignment="Right" FontFamily="SimSun" Foreground="Gray"/>
             </StackPanel>
         </Border>
     </Grid>
