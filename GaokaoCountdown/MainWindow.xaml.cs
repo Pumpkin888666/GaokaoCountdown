@@ -49,11 +49,16 @@ namespace GaokaoCountdown
         private async void UpdateZWSC()
         {
             var AppConf = ConfigManager.GetConfig();
-            if(AppConf != null && !AppConf.ZWSCSwtich)
+            if (AppConf != null && !AppConf.ZWSCSwtich && this.ZWSCBorder.Visibility != Visibility.Collapsed)
             {
-                if (this.ZWSCBorder.Visibility == Visibility.Visible) this.ZWSCBorder.Visibility = Visibility.Collapsed;
+                ZWSCBorder.Visibility = Visibility.Collapsed;
+                ZWSCTextBlock.Text = "【看到这个文字说明软件出Bug了】";
+                ZWSCMateTextBlock.Text = "【Mate】";
+                Debug.WriteLine("Collapsed ZWSC border");
                 return;
             }
+            if (AppConf != null && AppConf.ZWSCSwtich && this.ZWSCBorder.Visibility != Visibility.Visible) this.ZWSCBorder.Visibility = Visibility.Visible;
+            if (ZWSCTextBlock.Text != "【看到这个文字说明软件出Bug了】") return;
             var zwsc = await Cloud.GetZWSCFromCloud();
             if(zwsc == null)
             {
@@ -109,11 +114,7 @@ namespace GaokaoCountdown
         {
             UpdateCountDownText();
             ScreenDetect();
-
-            if (ZWSCTextBlock.Text == "【看到这个文字说明软件出Bug了】" || ZWSCMateTextBlock.Text == "【Mate】")
-            {
-                UpdateZWSC();
-            }
+            UpdateZWSC();
         }
         /// <summary>
         /// 更新倒数日和时间

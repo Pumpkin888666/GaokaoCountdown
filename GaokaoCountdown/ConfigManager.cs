@@ -11,6 +11,7 @@ namespace GaokaoCountdown
 {
     internal class ConfigManager
     {
+        private static AppConfig? _config_cache = null;
         internal enum ClassFunctionType
         {
             ShowTimeTable, // 只显示时间表
@@ -52,8 +53,9 @@ namespace GaokaoCountdown
         /// 获取app配置。
         /// </summary>
         /// <returns></returns>
-        public static AppConfig? GetConfig()
+        public static AppConfig? GetConfig(bool JumpCache = false)
         {
+            if (_config_cache != null && !JumpCache) return _config_cache; // 缓存
             var AppFolder = GetAppFolder();
             string ConfigFilePath = System.IO.Path.Combine(AppFolder, "config.json");
             if (!File.Exists(ConfigFilePath)){
@@ -64,7 +66,9 @@ namespace GaokaoCountdown
             {
                 string FileContent = File.ReadAllText(ConfigFilePath);
                 Debug.WriteLine($"Read config from file:{ConfigFilePath}");
-                return JsonSerializer.Deserialize<AppConfig>(FileContent);
+                var AppConf = JsonSerializer.Deserialize<AppConfig>(FileContent);
+                _config_cache = AppConf;
+                return AppConf;
             }
             catch (Exception ex)
             {
@@ -119,18 +123,29 @@ namespace GaokaoCountdown
             if (ClassFunction != null) AppConf.ClassFunction = (bool)ClassFunction;
             if (ClassFunction_Type != null) AppConf.ClassFunction_Type = (ClassFunctionType)ClassFunction_Type;
             if (ClassFunction_FilePath != null) AppConf.ClassFunction_FilePath = ClassFunction_FilePath;
-            if (AppConf != GetConfig())
+            if (AppConf != GetConfig(JumpCache:true))
             {
                 if (WriteConfigFile(AppConf))
                 {
                     Debug.WriteLine("Wrote config file successfully");
+                    RefreshConfig();
                     return;
                 }
                 else
                 {
+                    RefreshConfig();
                     Debug.WriteLine("Wrote config file failed");
                 }
             }
+            Debug.WriteLine("Jumped writing config file.");
+        }
+        /// <summary>
+        /// 刷新配置缓存
+        /// </summary>
+        public static void RefreshConfig()
+        {
+            _config_cache = null;
+            Debug.WriteLine("Refresh config successed");
         }
     }
 }
