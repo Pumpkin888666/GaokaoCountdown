@@ -44,6 +44,18 @@ namespace GaokaoCountdown
             this.Left = Left;
             this.Top = Top;
 
+            UpdateZWSC();
+        }
+        private async void UpdateZWSC()
+        {
+            var zwsc = await Cloud.GetZWSCFromCloud();
+            if(zwsc == null)
+            {
+                ZWSCBorder.Visibility = Visibility.Collapsed;
+                return;
+            }
+            ZWSCTextBlock.Text = zwsc.su_cai;
+            ZWSCMateTextBlock.Text = $"——{zwsc.author}，{zwsc.update}";
         }
         private DateTime _LastFullScreenDetectedTime;
         private void GobalTickHandler(object? sender, EventArgs e)
@@ -75,6 +87,11 @@ namespace GaokaoCountdown
             {
                 this.Opacity = 1;
                 Debug.WriteLine("Window behind not detected.Normolize Opacity.");
+            }
+
+            if(ZWSCTextBlock.Text == "【看到这个文字说明软件出Bug了】" || ZWSCMateTextBlock.Text == "【Mate】")
+            {
+                UpdateZWSC();
             }
         }
         private void UpdateCountDownText()

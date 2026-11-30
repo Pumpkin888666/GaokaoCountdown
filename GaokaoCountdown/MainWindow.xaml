@@ -8,13 +8,14 @@
         Title="GaokaoCountdown"  Width="410" SizeToContent="Height"
         WindowStyle="None"
         ResizeMode="NoResize"
-        Background="Red"
         Topmost="True"
         Visibility="Visible"
         AllowsTransparency="True"
         ShowInTaskbar="False">
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -120,9 +121,23 @@
                 </Button>
             </Grid>
         </Border>
-        <Border Grid.Row="1" Padding="10">
+        <Border Grid.Row="1" Padding="10" Background="Red">
             <StackPanel>
                 <TextBlock x:Name="GaokaoCountdownTextBlock" Text="距离高考还有：天" FontSize="40" TextAlignment="Center" FontFamily="SimSun" Foreground="White" FontWeight="Black"/>
+            </StackPanel>
+        </Border>
+        <Border x:Name="ZWSCBorder" Grid.Row="2" Padding="10" Background="LightPink" Visibility="Visible">
+            <StackPanel>
+                <TextBlock Text="每日作文素材" FontSize="30" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
+                <Separator Background="Green"/>
+                <TextBlock x:Name="ZWSCTextBlock" Text="【看到这个文字说明软件出Bug了】" FontSize="20" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black" TextWrapping="WrapWithOverflow"/>
+                <TextBlock Grid.Column="1" x:Name="ZWSCMateTextBlock" Text="【Mate】" FontSize="15" TextAlignment="Right" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="3" Padding="10" Background="LightBlue" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="全球新闻热点" FontSize="30" TextAlignment="Left" FontFamily="SimSun" Foreground="Black" FontWeight="Black"/>
+                <Separator Background="Green"/>
             </StackPanel>
         </Border>
     </Grid>
