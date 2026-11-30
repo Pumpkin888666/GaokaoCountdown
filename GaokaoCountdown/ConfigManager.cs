@@ -10,12 +10,20 @@ namespace GaokaoCountdown
 {
     internal class ConfigManager
     {
+        internal enum ClassFunctionType
+        {
+            ShowTimeTable, // 只显示时间表
+            ShowClassTable, // 显示课程表
+        }
         internal record AppConfig
         {
-            public double? Left { get; set; }
-            public double? Top { get; set; }
-            public string? StartupShortcutTarget { get; set; }
-            public bool AutoRunSwitch { get; set; }
+            public double? Left { get; set; } // 窗口位置Left
+            public double? Top { get; set; } // 窗口位置Top
+            public string? StartupShortcutTarget { get; set; } // 自启动目标 用于检测创建的自启动快捷方式是否正确
+            public bool AutoRunSwitch { get; set; } // 自启动开关
+            public bool ClassFunction { get; set; } // 课程表功能
+            public ClassFunctionType ClassFunction_Type { get; set; } // 课表功能模式
+            public string? ClassFunction_FilePath { get; set; } // 课表功能的数据文件
         }
         /// <summary>
         /// 获取存放数据文件夹位置。
