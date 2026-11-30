@@ -5,6 +5,7 @@ using System.IO;
 using System.Text;
 using System.Text.Json;
 using System.Windows;
+using static GaokaoCountdown.ConfigManager;
 
 namespace GaokaoCountdown
 {
@@ -21,6 +22,7 @@ namespace GaokaoCountdown
             public double? Top { get; set; } // 窗口位置Top
             public string? StartupShortcutTarget { get; set; } // 自启动目标 用于检测创建的自启动快捷方式是否正确
             public bool AutoRunSwitch { get; set; } // 自启动开关
+            public bool ZWSCSwtich { get; set; } // 作文素材显示开关
             public bool ClassFunction { get; set; } // 课程表功能
             public ClassFunctionType ClassFunction_Type { get; set; } // 课表功能模式
             public string? ClassFunction_FilePath { get; set; } // 课表功能的数据文件
@@ -40,6 +42,13 @@ namespace GaokaoCountdown
             return AppFolder;
         }
         /// <summary>
+        /// 把配置恢复成初始的样子，然后写入。
+        /// </summary>
+        public static void DefaultConfig()
+        {
+            SetConfig(null,null,null,true,true,false,null,null);
+        }
+        /// <summary>
         /// 获取app配置。
         /// </summary>
         /// <returns></returns>
@@ -47,7 +56,10 @@ namespace GaokaoCountdown
         {
             var AppFolder = GetAppFolder();
             string ConfigFilePath = System.IO.Path.Combine(AppFolder, "config.json");
-            if (!File.Exists(ConfigFilePath)) return null;
+            if (!File.Exists(ConfigFilePath)){
+                DefaultConfig();
+                return null;
+            };
             try
             {
                 string FileContent = File.ReadAllText(ConfigFilePath);
@@ -95,7 +107,7 @@ namespace GaokaoCountdown
         /// <param name="Left"></param>
         /// <param name="Top"></param>
         /// <param name="StartupShortcutTarget"></param>
-        public static void SetConfig(double? Left = null, double? Top = null, string? StartupShortcutTarget = null,bool? AutoRunSwitch = null)
+        public static void SetConfig(double? Left = null, double? Top = null, string? StartupShortcutTarget = null, bool? AutoRunSwitch = null, bool? ZWSCSwtich = null, bool? ClassFunction = null, ClassFunctionType? ClassFunction_Type = null, string? ClassFunction_FilePath = null)
         {
             AppConfig? AppConf = GetConfig();
             if (AppConf == null) AppConf = new AppConfig();
@@ -103,6 +115,10 @@ namespace GaokaoCountdown
             if (Top != null) AppConf.Top = Top;
             if (StartupShortcutTarget != null) AppConf.StartupShortcutTarget = StartupShortcutTarget;
             if (AutoRunSwitch != null) AppConf.AutoRunSwitch = (bool)AutoRunSwitch;
+            if (ZWSCSwtich != null) AppConf.ZWSCSwtich = (bool)ZWSCSwtich;
+            if (ClassFunction != null) AppConf.ClassFunction = (bool)ClassFunction;
+            if (ClassFunction_Type != null) AppConf.ClassFunction_Type = (ClassFunctionType)ClassFunction_Type;
+            if (ClassFunction_FilePath != null) AppConf.ClassFunction_FilePath = ClassFunction_FilePath;
             if (AppConf != GetConfig())
             {
                 if (WriteConfigFile(AppConf))
