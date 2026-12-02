@@ -15,7 +15,7 @@ namespace GaokaoCountdown
     public partial class MainWindow : Window
     {
         private DispatcherTimer _timer;
-        private DateTime _endTime = new DateTime(DateTime.Now.Year, 6, 7); // 高考
+        private DateTime _endTime = new DateTime(DateTime.Now.Year + 1, 6, 7); // 高考
         public MainWindow()
         {
             InitializeComponent();
@@ -121,7 +121,7 @@ namespace GaokaoCountdown
         /// </summary>
         private void UpdateCountDownText()
         {
-            var remaing = DateTime.Now - _endTime;
+            var remaing = _endTime - DateTime.Now;
             GaokaoCountdownTextBlock.Text = $"距离高考还有{remaing.Days}天";
             DateTextBlock.Text = DateTime.Now.ToString("yyyy年MM月dd日 dddd HH:mm:ss");
         }
@@ -139,6 +139,14 @@ namespace GaokaoCountdown
         {
             _timer?.Stop();
             this.Close();
+            SettingsWindow.Close();
+        }
+        private Window SettingsWindow = new Settings();
+        private void OpenSettingsWindow(object sender,RoutedEventArgs e)
+        {
+            SettingsWindow.Show();
+            SettingsWindow.Left = this.Left - this.Width - 10;
+            SettingsWindow.Top = this.Top;
         }
     }
 }

@@ -37,7 +37,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="20" />
                 </Grid.ColumnDefinitions>
-                <Button Grid.Column="0">
+                <Button Grid.Column="0" Click="OpenSettingsWindow">
                     <Button.Style>
                         <Style TargetType="Button">
                             <Setter Property="Background" Value="Transparent"/>
