@@ -14,6 +14,7 @@ namespace GaokaoCountdown
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+
             // 创建快捷方式
             string BaseStartupPath = Environment.GetFolderPath(Environment.SpecialFolder.Startup);
             string ExpectedStartupShortcutPlace = Path.Combine(BaseStartupPath, "GaokaoCountdown.lnk");
@@ -48,6 +49,9 @@ namespace GaokaoCountdown
                     Debug.WriteLine($"Deleted startup lnk because of config. -> {LinkPath}");
                 }
             }
+
+            // 遥测统计
+            Cloud.DefaultStatisticAction();
         }
     }
 

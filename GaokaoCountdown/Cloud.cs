@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace GaokaoCountdown
@@ -35,6 +36,25 @@ namespace GaokaoCountdown
             {
                 Debug.WriteLine($"got zwsc failed. -> {ex}");
                 return null;
+            }
+        }
+        public async static void DefaultStatisticAction()
+        {
+            Debug.WriteLine("Start DefaultStatisticAction");
+            try
+            {
+                MD5 md5 = MD5.Create();
+                byte[] s = md5.ComputeHash(Encoding.UTF8.GetBytes($"{DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()}"));
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < s.Length; i++)
+                    sb.Append(s[i].ToString("X2"));
+                Debug.WriteLine($"DefaultStatisticAction -> statistic.php?act=open&k={sb}");
+                var data = await CloudClient.GetStringAsync("statistic.php?act=open&k=" + sb + $"&t={DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()}");
+                Debug.WriteLine($"DefaultStatisticAction -> {data}");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"DefaultStatisticAction failed. -> {ex}");
             }
         }
     }
