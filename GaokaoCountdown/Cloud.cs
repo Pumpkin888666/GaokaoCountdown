@@ -40,6 +40,7 @@ namespace GaokaoCountdown
         }
         public async static void DefaultStatisticAction()
         {
+            if (Debugger.IsAttached) return;
             Debug.WriteLine("Start DefaultStatisticAction");
             try
             {
